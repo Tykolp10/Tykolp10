@@ -1,220 +1,199 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="100%" height="280">
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="cyberBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07070a"/>
-      <stop offset="45%" stop-color="#0c0d12"/>
-      <stop offset="85%" stop-color="#090a0d"/>
-      <stop offset="100%" stop-color="#050507"/>
+    <!-- Deep Obsidian Cinematic Ground -->
+    <linearGradient id="groundGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="50%" stop-color="#0c0d12"/>
+      <stop offset="100%" stop-color="#060608"/>
     </linearGradient>
 
-    <!-- Warm Golden Light / Nebula -->
-    <radialGradient id="centerNebula" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#E2C799">
-        <animate attributeName="stop-opacity" values="0.22; 0.08; 0.22" dur="6s" repeatCount="indefinite"/>
+    <!-- Core Quantum Nebula -->
+    <radialGradient id="quantumGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5E8D0">
+        <animate attributeName="stop-opacity" values="0.35; 0.15; 0.35" dur="4s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="45%" stop-color="#818cf8">
-        <animate attributeName="stop-opacity" values="0.12; 0.03; 0.12" dur="6s" repeatCount="indefinite"/>
+      <stop offset="35%" stop-color="#E2C799">
+        <animate attributeName="stop-opacity" values="0.20; 0.06; 0.20" dur="4s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="100%" stop-color="#07070a" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#6366f1">
+        <animate attributeName="stop-opacity" values="0.10; 0.02; 0.10" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Delicate Film Grid -->
-    <pattern id="filmGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#E2C799" stroke-opacity="0.02" stroke-width="1"/>
+    <!-- Electron Glow Halos -->
+    <radialGradient id="goldElectronGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#E2C799" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E2C799" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyanElectronGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="violetElectronGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#C084FC" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Fine Tech Grid -->
+    <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2C799" stroke-opacity="0.018" stroke-width="1"/>
     </pattern>
 
     <style>
-      .spin-slow {
-        transform-origin: 460px 140px;
-        animation: spinClockwise 45s linear infinite;
+      .rec-dot {
+        animation: recPulse 1.2s ease-in-out infinite;
       }
-      .spin-reverse {
-        transform-origin: 460px 140px;
-        animation: spinCounter 30s linear infinite;
+      @keyframes recPulse {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #ef4444); }
+        50% { opacity: 0.2; filter: none; }
       }
-      .pulse-core {
-        transform-origin: 460px 140px;
-        animation: breath 4s ease-in-out infinite;
+      .hud-text {
+        font-family: 'SF Mono', 'IBM Plex Mono', 'JetBrains Mono', 'Menlo', monospace;
       }
-      .rec-pulse {
-        animation: recBlink 1.4s ease-in-out infinite;
-      }
-      @keyframes spinClockwise {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      @keyframes spinCounter {
-        0% { transform: rotate(360deg); }
-        100% { transform: rotate(0deg); }
-      }
-      @keyframes breath {
-        0%, 100% { transform: scale(1); opacity: 0.9; }
-        50% { transform: scale(1.06); opacity: 0.55; }
-      }
-      @keyframes recBlink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.2; }
-      }
-      .hud-font {
-        font-family: 'SF Mono', 'IBM Plex Mono', 'JetBrains Mono', 'Courier New', monospace;
-      }
-      .serif-font {
+      .serif-title {
         font-family: 'Playfair Display', 'Cormorant Garamond', 'Didot', 'Georgia', serif;
+      }
+      .pulse-ring {
+        animation: ringBreath 5s ease-in-out infinite;
+        transform-origin: 460px 138px;
+      }
+      @keyframes ringBreath {
+        0%, 100% { transform: scale(1); opacity: 0.4; }
+        50% { transform: scale(1.08); opacity: 0.7; }
       }
     </style>
   </defs>
 
-  <!-- Ground -->
-  <rect width="920" height="280" rx="14" fill="url(#cyberBg)"/>
-  <rect width="920" height="280" rx="14" fill="url(#centerNebula)"/>
-  <rect width="920" height="280" rx="14" fill="url(#filmGrid)"/>
-  <rect width="920" height="280" rx="14" fill="none" stroke="#222129" stroke-width="1.2"/>
+  <!-- Ground Canvas -->
+  <rect width="920" height="280" rx="14" fill="url(#groundGrad)"/>
+  <rect width="920" height="280" rx="14" fill="url(#microGrid)"/>
+  <rect width="920" height="280" rx="14" fill="none" stroke="#1f1e26" stroke-width="1.2"/>
 
-  <!-- Viewfinder Frame Marks (Cinema Camera Reticles) -->
-  <path d="M 28 40 L 28 26 L 42 26" fill="none" stroke="#E2C799" stroke-width="1.6" stroke-opacity="0.6"/>
-  <path d="M 892 40 L 892 26 L 878 26" fill="none" stroke="#E2C799" stroke-width="1.6" stroke-opacity="0.6"/>
-  <path d="M 28 240 L 28 254 L 42 254" fill="none" stroke="#E2C799" stroke-width="1.6" stroke-opacity="0.6"/>
-  <path d="M 892 240 L 892 254 L 878 254" fill="none" stroke="#E2C799" stroke-width="1.6" stroke-opacity="0.6"/>
+  <!-- Viewfinder Frame Marks (Cinema Camera HUD) -->
+  <path d="M 28 38 L 28 26 L 40 26" fill="none" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M 892 38 L 892 26 L 880 26" fill="none" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M 28 242 L 28 254 L 40 254" fill="none" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M 892 242 L 892 254 L 880 254" fill="none" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.5"/>
 
-  <!-- Top Metadata HUD Bar -->
-  <g class="hud-font" font-size="10" letter-spacing="1.5">
-    <circle cx="56" cy="36" r="3.5" fill="#ef4444" class="rec-pulse"/>
-    <text x="68" y="40" fill="#E2C799" font-weight="600">REC [00:24:16:08]</text>
-    <text x="188" y="40" fill="#6B675E">· 24FPS · 4K</text>
-    <text x="460" y="40" text-anchor="middle" fill="#8E887E" letter-spacing="2">07°33′S 112°14′E // TIK.01</text>
-    <text x="864" y="40" text-anchor="end" fill="#93C5FD">SYS://AGENTIC_CORE <tspan fill="#10B981">[SYNC]</tspan></text>
+  <!-- Top Telemetry Header -->
+  <g class="hud-text" font-size="9.5" letter-spacing="1.5">
+    <circle cx="56" cy="36" r="3.5" fill="#ef4444" class="rec-dot"/>
+    <text x="68" y="40" fill="#E2C799" font-weight="600">REC [24FPS]</text>
+    <text x="160" y="40" fill="#6B675E">· OPTICAL 4K</text>
+    <text x="460" y="40" text-anchor="middle" fill="#8E887E" letter-spacing="2.5">[ ATOMIC SYNTHESIS : SOUL × SILICON ]</text>
+    <text x="864" y="40" text-anchor="end" fill="#93C5FD">SYS://AGENTIC_CORE <tspan fill="#10B981">[ACTIVE]</tspan></text>
   </g>
 
   <!-- Hairline Divider -->
-  <line x1="48" y1="54" x2="872" y2="54" stroke="#E2C799" stroke-opacity="0.1" stroke-width="1"/>
+  <line x1="48" y1="52" x2="872" y2="52" stroke="#E2C799" stroke-opacity="0.1" stroke-width="1"/>
 
-  <!-- ================= LEFT EDITORIAL COLUMN (ART & SENSORY) ================= -->
-  <g transform="translate(64, 102)">
-    <text class="hud-font" font-size="9" fill="#E2C799" letter-spacing="2.5" font-weight="600">01 // THE SENSORY EYE</text>
-    <text class="serif-font" y="24" font-size="18" fill="#F5E8D0" font-style="italic">Cinematic Vision</text>
-    <line x1="0" y1="36" x2="160" y2="36" stroke="#E2C799" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- ================= LEFT EDITORIAL WING: THE ART ================= -->
+  <g transform="translate(68, 114)">
+    <text class="hud-text" font-size="9" fill="#E2C799" letter-spacing="3" font-weight="600">01 // ARTISTRY</text>
+    <text class="serif-title" y="24" font-size="19" fill="#F5E8D0" font-style="italic">The Human Eye</text>
+    <line x1="0" y1="36" x2="140" y2="36" stroke="#E2C799" stroke-opacity="0.2" stroke-width="1"/>
     
-    <g class="hud-font" font-size="9.5" fill="#8C8880" letter-spacing="1">
-      <text y="54">• Anamorphic Framing</text>
-      <text y="70">• Aerial Drone Dynamics</text>
-      <text y="86">• Celluloid Color Grading</text>
-      <text y="102">• Visual Rhythm &amp; Soul</text>
+    <g class="hud-text" font-size="9.5" fill="#8C8880" letter-spacing="1">
+      <text y="56">Cinematography</text>
+      <text y="74">Drone Trajectory</text>
+      <text y="92">Visual Poetry</text>
     </g>
   </g>
 
-  <!-- ================= RIGHT EDITORIAL COLUMN (MACHINE & LOGIC) ================= -->
-  <g transform="translate(696, 102)">
-    <text class="hud-font" font-size="9" fill="#93C5FD" letter-spacing="2.5" font-weight="600">02 // COMPUTATIONAL ENGINE</text>
-    <text class="serif-font" y="24" font-size="18" fill="#E2E8F0" font-style="italic">Algorithmic Velocity</text>
-    <line x1="0" y1="36" x2="160" y2="36" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- ================= RIGHT EDITORIAL WING: THE MACHINE ================= -->
+  <g transform="translate(712, 114)">
+    <text class="hud-text" font-size="9" fill="#93C5FD" letter-spacing="3" font-weight="600">02 // COGNITION</text>
+    <text class="serif-title" y="24" font-size="19" fill="#E2E8F0" font-style="italic">Neural Velocity</text>
+    <line x1="0" y1="36" x2="140" y2="36" stroke="#93C5FD" stroke-opacity="0.2" stroke-width="1"/>
     
-    <g class="hud-font" font-size="9.5" fill="#8C8880" letter-spacing="1">
-      <text y="54">• Agentic Orchestration</text>
-      <text y="70">• Vibe Coding Pipelines</text>
-      <text y="86">• Autonomous Workflows</text>
-      <text y="102">• Zero-Friction Delivery</text>
+    <g class="hud-text" font-size="9.5" fill="#8C8880" letter-spacing="1">
+      <text y="56">AI Orchestration</text>
+      <text y="74">Vibe Coding Flows</text>
+      <text y="92">Web Automation</text>
     </g>
   </g>
 
-  <!-- ================= CENTERPIECE: CYBER-APERTURE / CELESTIAL LENS ================= -->
-  <!-- Ambient Center Glow Core -->
-  <circle cx="460" cy="140" r="92" fill="none" stroke="#E2C799" stroke-width="0.8" stroke-opacity="0.15" stroke-dasharray="3 6"/>
-  
-  <!-- Outer Rotating Compass Ring with Ticks -->
-  <g class="spin-slow">
-    <circle cx="460" cy="140" r="82" fill="none" stroke="#E2C799" stroke-width="1" stroke-opacity="0.3"/>
-    <line x1="538.0" y1="140.0" x2="543.0" y2="140.0" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.7" />
-    <line x1="536.8" y1="153.5" x2="538.3" y2="153.8" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="533.3" y1="166.7" x2="534.7" y2="167.2" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="527.5" y1="179.0" x2="530.1" y2="180.5" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="519.8" y1="190.1" x2="520.9" y2="191.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="510.1" y1="199.8" x2="511.1" y2="200.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="499.0" y1="207.5" x2="500.5" y2="210.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="486.7" y1="213.3" x2="487.2" y2="214.7" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="473.5" y1="216.8" x2="473.8" y2="218.3" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="460.0" y1="218.0" x2="460.0" y2="223.0" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.7" />
-    <line x1="446.5" y1="216.8" x2="446.2" y2="218.3" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="433.3" y1="213.3" x2="432.8" y2="214.7" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="421.0" y1="207.5" x2="419.5" y2="210.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="409.9" y1="199.8" x2="408.9" y2="200.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="400.2" y1="190.1" x2="399.1" y2="191.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="392.5" y1="179.0" x2="389.9" y2="180.5" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="386.7" y1="166.7" x2="385.3" y2="167.2" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="383.2" y1="153.5" x2="381.7" y2="153.8" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="382.0" y1="140.0" x2="377.0" y2="140.0" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.7" />
-    <line x1="383.2" y1="126.5" x2="381.7" y2="126.2" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="386.7" y1="113.3" x2="385.3" y2="112.8" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="392.5" y1="101.0" x2="389.9" y2="99.5" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="400.2" y1="89.9" x2="399.1" y2="88.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="409.9" y1="80.2" x2="408.9" y2="79.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="421.0" y1="72.5" x2="419.5" y2="69.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="433.3" y1="66.7" x2="432.8" y2="65.3" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="446.5" y1="63.2" x2="446.2" y2="61.7" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="460.0" y1="62.0" x2="460.0" y2="57.0" stroke="#E2C799" stroke-width="1.5" stroke-opacity="0.7" />
-    <line x1="473.5" y1="63.2" x2="473.8" y2="61.7" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="486.7" y1="66.7" x2="487.2" y2="65.3" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="499.0" y1="72.5" x2="500.5" y2="69.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="510.1" y1="80.2" x2="511.1" y2="79.1" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="519.8" y1="89.9" x2="520.9" y2="88.9" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="527.5" y1="101.0" x2="530.1" y2="99.5" stroke="#E2C799" stroke-width="1" stroke-opacity="0.4" />
-    <line x1="533.3" y1="113.3" x2="534.7" y2="112.8" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <line x1="536.8" y1="126.5" x2="538.3" y2="126.2" stroke="#E2C799" stroke-width="1" stroke-opacity="0.2" />
-    <!-- Compass cardinal nodes -->
-    <circle cx="460" cy="58" r="2" fill="#E2C799"/>
-    <circle cx="542" cy="140" r="2" fill="#E2C799"/>
-    <circle cx="460" cy="222" r="2" fill="#E2C799"/>
-    <circle cx="378" cy="140" r="2" fill="#E2C799"/>
-  </g>
+  <!-- ================= CENTERPIECE: KINETIC ATOMIC ELECTRON ORBITS ================= -->
+  <!-- Ambient Core Glow -->
+  <circle cx="460" cy="138" r="110" fill="url(#quantumGlow)"/>
 
-  <!-- Counter-Rotating Tilted Orbital Ring -->
-  <g class="spin-reverse">
-    <ellipse cx="460" cy="140" rx="74" ry="46" fill="none" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="12 8" transform="rotate(-30 460 140)"/>
-    <circle cx="524" cy="118" r="2.5" fill="#38BDF8">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  <!-- Subtle Outer Horizon Ring -->
+  <circle cx="460" cy="138" r="92" fill="none" stroke="#E2C799" stroke-width="0.8" stroke-opacity="0.12" stroke-dasharray="2 6"/>
+
+  <g transform="translate(460, 138)">
+    <!-- ================= ORBIT 1: Tilted -38° (Gold / Art Plane) ================= -->
+    <g transform="rotate(-38)">
+      <ellipse cx="0" cy="0" rx="88" ry="32" fill="none" stroke="#E2C799" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="5 7"/>
+      <!-- Electron Particle with Radiant Aura -->
+      <g>
+        <circle r="7" fill="url(#goldElectronGlow)"/>
+        <circle r="2.8" fill="#FFFFFF"/>
+        <animateMotion dur="4.8s" repeatCount="indefinite" path="M -88 0 a 88 32 0 1 0 176 0 a 88 32 0 1 0 -176 0"/>
+      </g>
+    </g>
+
+    <!-- ================= ORBIT 2: Tilted +38° (Cyan / Silicon Plane) ================= -->
+    <g transform="rotate(38)">
+      <ellipse cx="0" cy="0" rx="88" ry="32" fill="none" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="5 7"/>
+      <!-- Electron Particle with Radiant Aura -->
+      <g>
+        <circle r="7" fill="url(#cyanElectronGlow)"/>
+        <circle r="2.8" fill="#FFFFFF"/>
+        <animateMotion dur="6.3s" repeatCount="indefinite" path="M 88 0 a 88 32 0 1 0 -176 0 a 88 32 0 1 0 176 0"/>
+      </g>
+    </g>
+
+    <!-- ================= ORBIT 3: Vertical 90° (Violet / Synthesis Plane) ================= -->
+    <g transform="rotate(90)">
+      <ellipse cx="0" cy="0" rx="84" ry="28" fill="none" stroke="#C084FC" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="4 6"/>
+      <!-- Electron Particle with Radiant Aura -->
+      <g>
+        <circle r="6.5" fill="url(#violetElectronGlow)"/>
+        <circle r="2.5" fill="#FFFFFF"/>
+        <animateMotion dur="8.1s" repeatCount="indefinite" path="M -84 0 a 84 28 0 1 0 168 0 a 84 28 0 1 0 -168 0"/>
+      </g>
+    </g>
+
+    <!-- ================= ATOMIC NUCLEUS / CREATIVE SINGULARITY ================= -->
+    <!-- Breathing Outer Halo -->
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#E2C799" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="2 4" class="pulse-ring"/>
+    
+    <!-- Camera Lens / Iris Ring Core -->
+    <circle cx="0" cy="0" r="14" fill="#0E0F16" stroke="#E2C799" stroke-width="1.4" stroke-opacity="0.75"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#93C5FD" stroke-width="0.8" stroke-opacity="0.6" stroke-dasharray="2 2"/>
+    
+    <!-- Reticle Crosshair -->
+    <line x1="-8" y1="0" x2="8" y2="0" stroke="#E2C799" stroke-width="0.9" stroke-opacity="0.9"/>
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="#E2C799" stroke-width="0.9" stroke-opacity="0.9"/>
+
+    <!-- Radiant Singularity Center -->
+    <circle cx="0" cy="0" r="3.2" fill="#FFFFFF">
+      <animate attributeName="r" values="2.8; 4.2; 2.8" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1; 0.5; 1" dur="3s" repeatCount="indefinite"/>
     </circle>
   </g>
 
-  <!-- Camera Lens Tangent Aperture Blades -->
-  <g class="pulse-core">
-    <path d="M 520.00 140.00 Q 460 140 482.29 148.90 L 502.43 182.43 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 502.43 182.43 Q 460 140 469.47 162.05 L 460.00 200.00 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 460.00 200.00 Q 460 140 451.10 162.29 L 417.57 182.43 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 417.57 182.43 Q 460 140 437.95 149.47 L 400.00 140.00 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 400.00 140.00 Q 460 140 437.71 131.10 L 417.57 97.57 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 417.57 97.57 Q 460 140 450.53 117.95 L 460.00 80.00 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 460.00 80.00 Q 460 140 468.90 117.71 L 502.43 97.57 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <path d="M 502.43 97.57 Q 460 140 482.05 130.53 L 520.00 140.00 Z" fill="#E2C799" fill-opacity="0.08" stroke="#E2C799" stroke-width="1" stroke-opacity="0.35" />
-    <!-- Inner Lens Ring -->
-    <circle cx="460" cy="140" r="24" fill="#0C0D13" stroke="#E2C799" stroke-width="1.4" stroke-opacity="0.7"/>
-    <circle cx="460" cy="140" r="20" fill="none" stroke="#93C5FD" stroke-width="0.8" stroke-opacity="0.5" stroke-dasharray="2 3"/>
-    
-    <!-- Central Crosshair / Optical Horizon -->
-    <line x1="444" y1="140" x2="476" y2="140" stroke="#E2C799" stroke-width="1" stroke-opacity="0.8"/>
-    <line x1="460" y1="124" x2="460" y2="156" stroke="#E2C799" stroke-width="1" stroke-opacity="0.8"/>
-    
-    <!-- Radiant Core Spark -->
-    <circle cx="460" cy="140" r="3" fill="#FFFFFF">
-      <animate attributeName="r" values="2.5;4.5;2.5" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="3s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <!-- Centerpiece Title / Concept Anchor -->
-  <text x="460" y="222" text-anchor="middle" class="hud-font" font-size="10.5" font-weight="600" fill="#E2C799" letter-spacing="3.5">
-    ✦ SOUL × SILICON ✦
+  <!-- Center Caption: Minimal & Poetic -->
+  <text x="460" y="222" text-anchor="middle" class="hud-text" font-size="10" font-weight="600" fill="#E2C799" letter-spacing="3.5">
+    ✦ PERPETUAL MOTION ✦
   </text>
-  <text x="460" y="235" text-anchor="middle" class="serif-font" font-size="11" font-style="italic" fill="#8C8880" letter-spacing="0.5">
-    the dialogue of human artistry &amp; machine logic
+  <text x="460" y="235" text-anchor="middle" class="serif-title" font-size="11" font-style="italic" fill="#8C8880" letter-spacing="0.5">
+    the quantum dance of intuition and code
   </text>
 
   <!-- Hairline Divider -->
-  <line x1="48" y1="250" x2="872" y2="250" stroke="#E2C799" stroke-opacity="0.1" stroke-width="1"/>
+  <line x1="48" y1="248" x2="872" y2="248" stroke="#E2C799" stroke-opacity="0.1" stroke-width="1"/>
 
   <!-- Bottom Footer Credit (Subtle & Editorial) -->
-  <g class="hud-font" font-size="9" letter-spacing="1.5">
-    <text x="56" y="265" fill="#6B675E">STUDIO ARCHIVE // M. RIZKY</text>
-    <text x="460" y="265" text-anchor="middle" fill="#524F48">VISUAL ART × AUTONOMOUS COMPUTING</text>
-    <text x="864" y="265" text-anchor="end" fill="#6B675E">EAST JAVA, ID [7.55°S 112.23°E]</text>
+  <g class="hud-text" font-size="9" letter-spacing="1.5">
+    <text x="56" y="264" fill="#6B675E">STUDIO ARCHIVE // M. RIZKY</text>
+    <text x="460" y="264" text-anchor="middle" fill="#524F48">WHERE ART MEETS THE MACHINE</text>
+    <text x="864" y="264" text-anchor="end" fill="#6B675E">EAST JAVA, ID [7.55°S 112.23°E]</text>
   </g>
 </svg>
