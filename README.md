@@ -1,22 +1,24 @@
 # Mochammad Rizky
 
-**AI-Native Builder & Creative Technologist** · East Java, Indonesia  
-*Designing, prompting, and shipping clean software at the speed of thought.*
+**Visual Creator & AI-Augmented Builder** · East Java, Indonesia  
+*Bridging visual storytelling with software engineering, rapid prototyping, and digital automation.*
 
 ---
 
 ### 🚀 What I Do
 
+- **Visual Creation & Media:** Video editing, photography, and aerial drone cinematography with high aesthetic precision.
 - **AI-Augmented Engineering:** Leveraging modern LLMs, agentic workflows, and rapid prototyping to turn ideas into reliable, production-ready software.
-- **Frontend & Creative Tech:** Crafting responsive, fluid web interfaces with high attention to typography, aesthetic micro-interactions, and UX details.
+- **Frontend & Creative Tech:** Crafting fluid web interfaces, interactive experiences, and accessible digital designs.
 - **Automation & Integrations:** Building automated pipelines with Python, Node.js, and Google Apps Script connecting webhooks, messaging APIs, and cloud services.
 
 ---
 
-### 🛠️ Workflow & Stack
+### 🛠️ Workflow & Toolkit
 
 ```text
-Workflow      • AI-Assisted Architecture, Prompt Engineering, Agentic Tooling
+Visual Media  • Video Editing, Photography, Aerial Drone Piloting, Color Grading
+AI & Tech     • AI-Assisted Architecture, Prompt Engineering, Agentic Tooling
 Languages     • TypeScript, JavaScript, Python, PHP, HTML5, CSS3 / Tailwind CSS
 Frameworks    • React, Next.js, Node.js
 Automation    • Google Apps Script, REST APIs, Webhooks, WhatsApp & Telegram Bots
