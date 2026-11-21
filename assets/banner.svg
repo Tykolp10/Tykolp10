@@ -1,109 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="100%" height="280">
   <defs>
-    <!-- Background Dark Gradient -->
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#08090d"/>
-      <stop offset="50%" stop-color="#0f121c"/>
-      <stop offset="100%" stop-color="#0a0c13"/>
+    <!-- Background Gradient -->
+    <linearGradient id="cyberBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08080b"/>
+      <stop offset="40%" stop-color="#0e0f14"/>
+      <stop offset="80%" stop-color="#0a0a0e"/>
+      <stop offset="100%" stop-color="#060608"/>
     </linearGradient>
 
-    <!-- Animated Shimmer Gradient for Text -->
-    <linearGradient id="shimmer" x1="0%" y1="0%" x2="200%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="25%" stop-color="#818cf8"/>
-      <stop offset="50%" stop-color="#c084fc"/>
-      <stop offset="75%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-      <animate attributeName="x1" from="0%" to="-100%" dur="7s" repeatCount="indefinite" />
-      <animate attributeName="x2" from="200%" to="100%" dur="7s" repeatCount="indefinite" />
+    <!-- Champagne Gold & Platinum Shimmer for Serif Art Name -->
+    <linearGradient id="goldShimmer" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#E2C799"/>
+      <stop offset="20%" stop-color="#F5E8D0"/>
+      <stop offset="40%" stop-color="#C5A880"/>
+      <stop offset="60%" stop-color="#FFFFFF"/>
+      <stop offset="80%" stop-color="#E2C799"/>
+      <stop offset="100%" stop-color="#F5E8D0"/>
+      <animate attributeName="x1" from="0%" to="-100%" dur="8s" repeatCount="indefinite" />
+      <animate attributeName="x2" from="200%" to="100%" dur="8s" repeatCount="indefinite" />
     </linearGradient>
 
-    <!-- Pulsing Radial Glow -->
-    <radialGradient id="pulseGlow" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#6366f1">
-        <animate attributeName="stop-opacity" values="0.28; 0.10; 0.28" dur="4s" repeatCount="indefinite" />
+    <!-- Ambient Warm/Indigo Synthesis Glow -->
+    <radialGradient id="artSoulGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#d4af37">
+        <animate attributeName="stop-opacity" values="0.14; 0.05; 0.14" dur="5s" repeatCount="indefinite" />
       </stop>
-      <stop offset="100%" stop-color="#08090d" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6366f1">
+        <animate attributeName="stop-opacity" values="0.08; 0.02; 0.08" dur="5s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#08080b" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Background Tech Grid Pattern -->
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    <!-- Delicate Architectural Grid -->
+    <pattern id="filmGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2C799" stroke-opacity="0.025" stroke-width="1"/>
     </pattern>
 
-    <!-- Animated Radar Scanner Beam -->
-    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
-    </linearGradient>
-
     <style>
-      .blink {
-        animation: blinker 1.1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      .rec-blink {
+        animation: recPulse 1.2s ease-in-out infinite;
       }
-      @keyframes blinker {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
+      @keyframes recPulse {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #ef4444); }
+        50% { opacity: 0.15; filter: none; }
       }
-      .shimmer-text {
-        fill: url(#shimmer);
+      .serif-display {
+        font-family: 'Playfair Display', 'Cormorant Garamond', 'Didot', 'Bodoni MT', 'Cinzel', 'Georgia', 'Times New Roman', serif;
       }
-      .orbit {
-        animation: scan 4s linear infinite;
-      }
-      @keyframes scan {
-        0% { transform: translateX(-400px); }
-        100% { transform: translateX(900px); }
+      .mono-hud {
+        font-family: 'SF Mono', 'IBM Plex Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
       }
     </style>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="900" height="240" rx="16" fill="url(#bg)"/>
-  <rect width="900" height="240" rx="16" fill="url(#pulseGlow)"/>
-  <rect width="900" height="240" rx="16" fill="url(#grid)"/>
+  <!-- Ground -->
+  <rect width="920" height="280" rx="14" fill="url(#cyberBg)"/>
+  <rect width="920" height="280" rx="14" fill="url(#artSoulGlow)"/>
+  <rect width="920" height="280" rx="14" fill="url(#filmGrid)"/>
+  <rect width="920" height="280" rx="14" fill="none" stroke="#25242d" stroke-width="1.2"/>
 
-  <!-- Border Box -->
-  <rect width="900" height="240" rx="16" fill="none" stroke="#232734" stroke-width="1.5"/>
+  <!-- Viewfinder Frame Marks (Cinema Camera HUD) -->
+  <path d="M 28 42 L 28 28 L 42 28" fill="none" stroke="#E2C799" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path d="M 892 42 L 892 28 L 878 28" fill="none" stroke="#E2C799" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path d="M 28 238 L 28 252 L 42 252" fill="none" stroke="#E2C799" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path d="M 892 238 L 892 252 L 878 252" fill="none" stroke="#E2C799" stroke-width="1.8" stroke-opacity="0.7"/>
 
-  <!-- Animated Top Border Line Scanner -->
-  <g clip-path="url(#borderClip)">
-    <line x1="0" y1="1" x2="300" y2="1" stroke="url(#beam)" stroke-width="2.5" class="orbit" />
+  <!-- Top Metadata HUD Bar -->
+  <g class="mono-hud" font-size="10" letter-spacing="1.5">
+    <!-- Left: Film/Camera Identity -->
+    <circle cx="56" cy="38" r="3.5" fill="#ef4444" class="rec-blink"/>
+    <text x="68" y="42" fill="#E2C799" font-weight="600">REC [00:24:16:08]</text>
+    <text x="188" y="42" fill="#6B675E">· 24FPS · 4K ANAMORPHIC</text>
+
+    <!-- Center Coordinate Marker -->
+    <text x="460" y="42" text-anchor="middle" fill="#8E887E" letter-spacing="2">07°33′S 112°14′E // ID</text>
+
+    <!-- Right: Machine/AI Identity -->
+    <text x="864" y="42" text-anchor="end" fill="#93C5FD">SYS://AGENTIC_CORE <tspan fill="#10B981">[ACTIVE]</tspan></text>
   </g>
-  <clipPath id="borderClip">
-    <rect width="900" height="240" rx="16" />
-  </clipPath>
 
-  <!-- Eyebrow Pill -->
-  <g transform="translate(450, 48)">
-    <rect x="-175" y="-14" width="350" height="28" rx="14" fill="#131620" stroke="#2b3245" stroke-width="1"/>
-    <!-- Animated Status Pulse Dot -->
-    <circle cx="-150" cy="0" r="4" fill="#10b981">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <text text-anchor="middle" x="8" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#93c5fd" letter-spacing="2.5">
-      VISUAL CREATOR &amp; AI BUILDER
+  <!-- Editorial Section Divider Line -->
+  <line x1="48" y1="58" x2="872" y2="58" stroke="#E2C799" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Central Statement of Synthesis -->
+  <g transform="translate(460, 88)">
+    <text text-anchor="middle" class="mono-hud" font-size="10.5" font-weight="600" fill="#E2C799" letter-spacing="3.5">
+      — SYNTHESIS OF ART &amp; COMPUTATIONAL MACHINE —
     </text>
   </g>
 
-  <!-- Main Name with animated shimmer gradient -->
-  <text x="450" y="118" text-anchor="middle" class="shimmer-text" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="2">
-    MOCHAMMAD RIZKY
+  <!-- Hero Name: High-Contrast Editorial Serif (Art) with Gold Shimmer -->
+  <text x="460" y="142" text-anchor="middle" class="serif-display" font-size="42" font-style="italic" font-weight="500" fill="url(#goldShimmer)" letter-spacing="3">
+    Mochammad Rizky
   </text>
 
-  <!-- Tagline with typing cursor -->
-  <g transform="translate(450, 156)">
-    <text text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#94a3b8" letter-spacing="0.5">
-      Crafting visual stories, web experiences &amp; automated tools
-      <tspan class="blink" fill="#38bdf8" font-weight="700">_</tspan>
-    </text>
-  </g>
+  <!-- Poetic Tagline: The Dialogue Between Human Soul & Algorithmic Velocity -->
+  <text x="460" y="180" text-anchor="middle" class="serif-display" font-size="14.5" font-weight="400" fill="#D5D0C7" letter-spacing="0.8">
+    "Where cinematic visual soul merges with the precision of intelligent machines."
+  </text>
 
-  <!-- Highlights / Badges line with subtle pulse -->
-  <g transform="translate(450, 198)">
-    <text text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" letter-spacing="1">
-      <tspan fill="#38bdf8">◆</tspan> Drone &amp; Cinematography  <tspan fill="#818cf8" dx="12">◆</tspan><tspan dx="12">AI-Augmented Apps</tspan>  <tspan fill="#c084fc" dx="12">◆</tspan><tspan dx="12">Workflow Automation</tspan>
+  <!-- Bottom Divider Line -->
+  <line x1="48" y1="212" x2="872" y2="212" stroke="#E2C799" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Dual Pillar Bottom HUD (Art x Machine) -->
+  <g class="mono-hud" font-size="10.5" letter-spacing="1">
+    <!-- Left Pillar: The Art / Cinema -->
+    <text x="56" y="240" fill="#E2C799" font-weight="600">
+      [ ART ] <tspan fill="#A8A29E" font-weight="400">Cinematography · Aerial Drone · Color Grading · Visual Poetry</tspan>
+    </text>
+    
+    <!-- Middle Cross Glyph -->
+    <text x="460" y="240" text-anchor="middle" fill="#E2C799" font-size="13">✦</text>
+
+    <!-- Right Pillar: The Machine / Silicon -->
+    <text x="864" y="240" text-anchor="end" fill="#93C5FD" font-weight="600">
+      <tspan fill="#A8A29E" font-weight="400">AI Prompting · Vibe Coding · Workflow Automation ·</tspan> [ MACHINE ]
     </text>
   </g>
 </svg>
